@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Control de Pagos</h1>
+
+<div class="card">
+Pagos hoy: {{pagos_hoy}}
+</div>
+
+<div class="card">
+Total hoy: S/ {{total_hoy}}
+</div>
+
+<div class="card">
+Total mes: S/ {{total_mes}}
+</div>
+
+<a href="/nuevo">
+<button>Nuevo comprobante</button>
+</a>
+
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+.card{
+max-width:500px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 6px 16px rgba(0,0,0,0.1);
+color:#222; /* ← color del texto */
+}
+
+.card h2{
+margin-bottom:20px;
+color:#222;
+}
+
+.info{
+margin:8px 0;
+font-size:16px;
+color:#222; /* ← asegura texto oscuro */
+}
+
+.boton-confirmar{
+background:#50C878;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+transition:0.25s;
+}
+
+.boton-confirmar:hover{
+background:#3aa862;
+transform:translateY(-1px);
+}
+
+.boton-editar{
+display:inline-block;
+margin-top:15px;
+color:#403F6F;
+font-weight:600;
+text-decoration:none;
+}
+
+.boton-editar:hover{
+text-decoration:underline;
+}
+
+</style>
+
+
+<div class="card">
+
+<h2>Verificar comprobante</h2>
+
+<p class="info"><b>ID:</b> {{id}}</p>
+<p class="info"><b>Nombre:</b> {{nombre}}</p>
+<p class="info"><b>Monto:</b> S/ {{monto}}</p>
+<p class="info"><b>Fecha:</b> {{fecha}}</p>
+<p class="info"><b>Observación:</b> {{observacion}}</p>
+
+<form method="POST" action="/confirmar">
+
+<input type="hidden" name="id" value="{{id}}">
+<input type="hidden" name="nombre" value="{{nombre}}">
+<input type="hidden" name="monto" value="{{monto}}">
+<input type="hidden" name="fecha" value="{{fecha}}">
+<input type="hidden" name="observacion" value="{{observacion}}">
+
+<br>
+
+<button type="submit" class="boton-confirmar">
+Confirmar y descargar
+</button>
+
+</form>
+
+<br>
+
+<a href="/nuevo" class="boton-editar">
+⬅ Editar
+</a>
+
+</div>
+
+{% endblock %}

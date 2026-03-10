@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Generar comprobante</h2>
+
+<form method="POST" action="/nuevo">
+
+Nombre<br>
+<input id="nombre" name="nombre" required><br><br>
+
+Monto<br>
+<input id="monto" name="monto" required><br><br>
+
+Fecha<br>
+<input id="fecha" name="fecha" type="date" required><br><br>
+
+Observación<br>
+<input id="observacion" name="observacion"><br><br>
+
+<button type="button" onclick="iniciarDictado()">
+🎤 Dictar
+</button>
+
+<br><br>
+
+<button type="submit">
+Generar comprobante
+</button>
+
+</form>
+
+<script src="/static/script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    let hoy = new Date().toISOString().split('T')[0];
+    document.getElementById("fecha").value = hoy;
+
+});
+</script>
+
+{% endblock %}

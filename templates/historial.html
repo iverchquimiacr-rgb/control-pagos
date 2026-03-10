@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+color:#222;   /* ← color de texto */
+}
+
+th{
+background:#403F6F;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+td{
+padding:12px;
+border-bottom:1px solid #eee;
+color:#222;   /* ← asegura texto oscuro */
+}
+
+tr:hover{
+background:#f7f7f7;
+transition:0.2s;
+}
+
+/* BOTONES */
+
+.boton{
+padding:8px 16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+transition:all 0.25s ease;
+box-shadow:0 2px 6px rgba(0,0,0,0.15);
+text-decoration:none;
+display:inline-block;
+}
+
+.boton-buscar{background:#403F6F;color:white;}
+.boton-buscar:hover{background:#2f2e55;transform:translateY(-1px);}
+
+.boton-excel{background:#50C878;color:white;}
+.boton-excel:hover{background:#3aa862;transform:translateY(-1px);}
+
+.boton-ver{background:#00FFFF;color:#222;}
+.boton-ver:hover{background:#00d9d9;}
+
+.boton-descargar{background:#FFD700;color:#222;}
+.boton-descargar:hover{background:#e6c200;}
+
+.boton-eliminar{background:#ff4d4d;color:white;}
+.boton-eliminar:hover{background:#e63a3a;}
+
+
+/* TABLA MODERNA */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+th{
+background:#403F6F;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+td{
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+tr:hover{
+background:#f7f7f7;
+transition:0.2s;
+}
+
+</style>
+
+
+<h2>Historial de pagos</h2>
+
+<br>
+
+<form method="GET" action="/historial">
+
+<input type="text" name="buscar" placeholder="Buscar nombre">
+
+<button type="submit" class="boton boton-buscar">
+Buscar
+</button>
+
+<a href="/exportar_excel" class="boton boton-excel">
+Descargar Excel
+</a>
+
+</form>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Monto</th>
+<th>Fecha</th>
+<th>Observación</th>
+<th>Acciones</th>
+</tr>
+
+{% for c in comprobantes %}
+
+<tr>
+
+<td>{{c.id}}</td>
+<td>{{c.nombre}}</td>
+<td>S/ {{c.monto}}</td>
+<td>{{c.fecha}}</td>
+<td>{{c.observacion}}</td>
+
+<td>
+
+<a href="/ver/{{c.id}}" target="_blank" class="boton boton-ver">Ver</a>
+
+<a href="/descargar/{{c.id}}" class="boton boton-descargar">Descargar</a>
+
+<a href="/eliminar/{{c.id}}" class="boton boton-eliminar"
+onclick="return confirm('¿Eliminar comprobante?')">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
